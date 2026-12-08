@@ -1,0 +1,23 @@
+---
+// Titulo com uma palavra destacada (azul e sublinhada), como no design.
+interface Props {
+  before?: string;
+  accent: string;
+  after?: string;
+  tag?: 'h1' | 'h2' | 'h3' | 'p';
+  class?: string;
+}
+
+const { before = '', accent, after = '', tag = 'h2', class: cls } =
+  Astro.props;
+const Tag = tag;
+const tail = after
+  ? /^[,.;:!? ]/.test(after)
+    ? after
+    : ` ${after}`
+  : '';
+---
+
+<Tag class:list={['title', cls]}>
+  {before && `${before} `}<em class="accent">{accent}</em>{tail}
+</Tag>

@@ -1,0 +1,719 @@
+---
+import { Image } from 'astro:assets';
+import {
+  ArrowDown,
+  ArrowRight,
+  ArrowUpRight,
+  Check,
+  ChevronLeft,
+  ChevronRight,
+  Mail,
+  MessageCircle,
+  MessageSquareQuote,
+  Phone,
+  Plus,
+  Play,
+  X,
+} from '@lucide/astro';
+import Base from '../layouts/Base.astro';
+import Icon from './Icon.astro';
+import Title from './Title.astro';
+import type { Dict } from '../i18n/pt';
+import { contacts, digits, formWhatsapp, stack } from '../config';
+import dlHome from '../assets/h_home.png';
+import dlCall from '../assets/r_call_doctor.png';
+import dlMark from '../assets/doctorlivre-mark.svg?raw';
+import artVoip from '../assets/art/voip.svg?raw';
+import artSecurity from '../assets/art/security.svg?raw';
+import artMonitoring from '../assets/art/monitoring.svg?raw';
+import artAgents from '../assets/art/agents.svg?raw';
+import artGlobe from '../assets/art/globe.svg?raw';
+
+interface Props {
+  t: Dict;
+}
+
+const { t } = Astro.props;
+const lang = t.lang as 'pt' | 'fr';
+const wa = formWhatsapp[lang];
+const waText = encodeURIComponent(t.cta.hello);
+const mailHref =
+  `mailto:${contacts.email}?subject=` + encodeURIComponent(t.cta.subject);
+const mainPhone = lang === 'pt' ? contacts.angola[0] : contacts.france[0];
+const otherPhone = lang === 'pt' ? contacts.france[0] : contacts.angola[0];
+const arts: Record<string, string> = {
+  voip: artVoip,
+  security: artSecurity,
+  monitoring: artMonitoring,
+  agents: artAgents,
+};
+const placePhones = { FR: contacts.france, AO: contacts.angola } as const;
+const waFor = (text: string) =>
+  `https://wa.me/${wa}?text=${encodeURIComponent(`${t.cta.hello} ${text}`)}`;
+---
+
+<Base t={t}>
+  <a class="skip" href="#conteudo">{t.nav.skip}</a>
+
+  <header class="site-header" data-header>
+    <div class="wrap header-row">
+      <nav class="header-left" aria-label={t.nav.menu}>
+        <a href="#equipa">{t.nav.about}</a>
+        <a href="#servicos">{t.nav.services}</a>
+      </nav>
+      <a href={`/${lang}/`} class="wordmark" aria-label="DL UILU SERVICES">
+        dluilu<span>.</span>
+      </a>
+      <div class="header-right">
+        <a href="#contacto">{t.nav.contact}</a>
+        <a href="#demos" class="underline">{t.nav.demos}</a>
+        <span class="lang">
+          <a href="/pt/" aria-current={lang === 'pt' ? 'true' : undefined}
+            hreflang="pt" lang="pt">PT</a>
+          <a href="/fr/" aria-current={lang === 'fr' ? 'true' : undefined}
+            hreflang="fr" lang="fr">FR</a>
+        </span>
+        <button class="menu-btn" type="button" aria-expanded="false"
+          aria-controls="menu" data-menu-btn>
+          <span class="sr-only">{t.nav.menu}</span>
+          <span class="burger" aria-hidden="true"><i></i><i></i><i></i></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div id="menu" class="menu" data-menu hidden>
+    <div class="menu-inner" tabindex="-1">
+      <button class="menu-close" type="button" data-menu-close>
+        <span class="sr-only">{t.nav.close}</span>
+        <X size={20} aria-hidden="true" />
+      </button>
+      <nav aria-label={t.nav.menu}>
+        {t.nav.all.map((n) => <a href={n.href}>{n.label}</a>)}
+      </nav>
+      <div class="menu-foot">
+        <a class="pill" href={`tel:+${digits(mainPhone)}`}>{mainPhone}</a>
+        <a class="pill" href={`mailto:${contacts.email}`}>{contacts.email}</a>
+      </div>
+    </div>
+  </div>
+
+  <main id="conteudo">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="hero-text">
+          <Title tag="h1" before={t.hero.before} accent={t.hero.accent}
+            after={t.hero.after} class="load" />
+          <a href="#contacto" class="btn btn-dark load" style="--d:1">
+            {t.hero.cta}
+          </a>
+        </div>
+        <a href="#servicos" class="scroll-btn load" style="--d:2"
+          aria-label={t.hero.scroll}>
+          <ArrowDown size={18} aria-hidden="true" />
+        </a>
+        <div class="hero-foot load" style="--d:3">
+          <p class="tagline">
+            <em><strong>{t.hero.tagStrong}</strong> {t.hero.tagRest}</em>
+            <span>{t.hero.tagEnd}</span>
+          </p>
+          <div class="pills">
+            <a class="pill" href={`tel:+${digits(mainPhone)}`}>{mainPhone}</a>
+            <a class="pill" href={`tel:+${digits(otherPhone)}`}>
+              {otherPhone}
+            </a>
+            <a class="pill" href={`mailto:${contacts.email}`}>
+              {contacts.email}
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="hero-art" data-parallax>
+        <img src="/img/hero-city.svg" alt={t.hero.alt} width="900"
+          height="900" fetchpriority="high" data-depth="12" />
+        {t.hero.chips.map((c, i) => (
+          <div class:list={['float-chip', `chip-${i + 1}`]}
+            data-depth={String(24 + i * 10)} aria-hidden="true">
+            <span class="chip-icon"><Icon name={c.icon} size={15} /></span>
+            <span class="chip-text">
+              <strong>{c.title}</strong>
+              <small>{c.sub}</small>
+            </span>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- SERVICOS -->
+    <section id="servicos" class="section services">
+      <div class="wrap">
+        <div class="center-head reveal">
+          <Title before={t.services.before} accent={t.services.accent}
+            after={t.services.after} />
+          <p>{t.services.intro}</p>
+        </div>
+        <ul class="mosaic">
+          {t.services.items.map((s, i) => (
+            <li class:list={['tile', `tile-${i + 1}`,
+              { featured: s.featured }, 'reveal']}
+              style={`--d:${i % 4}`}>
+              {s.featured ? (
+                <>
+                  <img class="ribbon" src="/img/ribbon.svg" alt=""
+                    width="200" height="180" loading="lazy" />
+                  <span class="tile-icon solid"><Icon name={s.icon}
+                    size={16} /></span>
+                </>
+              ) : (
+                <span class="tile-icon soft"><Icon name={s.icon}
+                  size={15} /></span>
+              )}
+              <div class="tile-body">
+                <h3>
+                  <a class="tile-link" target="_blank" rel="noopener"
+                    href={`https://wa.me/${wa}?text=${encodeURIComponent(
+                      `${t.cta.hello} ${s.title}`)}`}>{s.title}</a>
+                </h3>
+                <p>{s.text}</p>
+              </div>
+              <span class="tile-go" aria-hidden="true">
+                {t.services.quote}<ArrowUpRight size={13} />
+              </span>
+            </li>
+          ))}
+        </ul>
+        <p class="quote-note reveal">
+          <a href="#contacto">{t.services.quote}
+            <ArrowRight size={15} aria-hidden="true" /></a>
+        </p>
+      </div>
+    </section>
+
+    <!-- SOLUCOES EM DETALHE -->
+    <section id="solucoes" class="section solutions">
+      <div class="wrap">
+        <div class="center-head reveal">
+          <Title before={t.solutions.before} accent={t.solutions.accent}
+            after={t.solutions.after} />
+          <p>{t.solutions.intro}</p>
+        </div>
+        <div class="spots">
+          {t.solutions.items.map((s, i) => (
+            <article class:list={['spot', { flip: i % 2 === 1 }]}>
+              <div class="spot-copy reveal">
+                <span class="eyebrow">
+                  <b>{String(i + 1).padStart(2, '0')}</b>{s.label}
+                </span>
+                <h3>{s.title}</h3>
+                <p>{s.text}</p>
+                <ul class="checks">
+                  {s.points.map((pt) => (
+                    <li><span><Check size={13} aria-hidden="true" /></span>
+                      {pt}</li>
+                  ))}
+                </ul>
+                <a class="link-arrow" href={waFor(s.label)} target="_blank"
+                  rel="noopener">{t.solutions.quote}
+                  <ArrowUpRight size={16} aria-hidden="true" /></a>
+              </div>
+              <div class:list={['spot-art', 'reveal', { vivid: s.vivid }]}
+                style="--d:1" set:html={arts[s.art]} />
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- EQUIPA -->
+    <section id="equipa" class="section team">
+      <div class="wrap">
+        <Title before={t.team.before} accent={t.team.accent}
+          after={t.team.after} class="side-title reveal" />
+        <div class="team-stage">
+          <div class="team-art reveal">
+            <img src="/img/team-city.svg" alt={t.team.alt} width="1000"
+              height="640" loading="lazy" />
+            <p class="statement">
+              {t.team.statementA} <em class="accent-soft">
+                {t.team.statementAccent}</em>{t.team.statementB}
+            </p>
+          </div>
+          <ul class="people">
+            {t.team.cards.map((c, i) => (
+              <li class:list={['person', `person-${i + 1}`, 'reveal']}
+                style={`--d:${i}`}>
+                <span class="badge">{c.place === 'França' ||
+                  c.place === 'France' ? 'FR' : 'AO'}</span>
+                <span class="avatar"><Icon name={c.icon} size={26} /></span>
+                <h3>{c.title}</h3>
+                <p>{c.text}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div class="trusted reveal">
+          <Title tag="p" before={t.stack.before} accent={t.stack.accent}
+            after={t.stack.after} class="trusted-title" />
+          <ul>
+            {stack.map((s) => <li>{s}</li>)}
+          </ul>
+        </div>
+
+        <ul class="numbers">
+          {t.numbers.map((n, i) => (
+            <li class:list={['num', `num-${i + 1}`, 'reveal']}
+              style={`--d:${i}`}>
+              <strong data-count={n.value}>{n.value}</strong>
+              <span>{n.label}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <!-- PRESENCA -->
+    <section id="presenca" class="section presence">
+      <div class="wrap presence-grid">
+        <div class="globe reveal" role="img" aria-label={t.presence.alt}>
+          <div class="globe-svg" set:html={artGlobe} />
+          {t.presence.places.map((pl, i) => (
+            <span class:list={['globe-tag', `tag-${i + 1}`]}
+              aria-hidden="true">{pl.name}</span>
+          ))}
+        </div>
+        <div class="presence-copy">
+          <Title before={t.presence.before} accent={t.presence.accent}
+            after={t.presence.after} class="reveal" />
+          <p class="reveal">{t.presence.text}</p>
+          <ul class="places">
+            {t.presence.places.map((pl, i) => (
+              <li class="place reveal" style={`--d:${i}`}>
+                <span class="place-code">{pl.code}</span>
+                <div>
+                  <h3>{pl.name}</h3>
+                  <p>{pl.role}</p>
+                  <div class="place-phones">
+                    {placePhones[pl.code as 'FR' | 'AO'].map((ph) => (
+                      <a href={`https://wa.me/${digits(ph)}`} target="_blank"
+                        rel="noopener">{ph}</a>
+                    ))}
+                  </div>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- COMO TRABALHAMOS -->
+    <section id="como-trabalhamos" class="section process">
+      <div class="wrap">
+        <div class="center-head reveal">
+          <Title before={t.process.before} accent={t.process.accent}
+            after={t.process.after} />
+          <p>{t.process.intro}</p>
+        </div>
+        <ol class="steps">
+          {t.process.steps.map((st, i) => (
+            <li class="step reveal" style={`--d:${i}`}>
+              <span class="step-num">{String(i + 1).padStart(2, '0')}</span>
+              <span class="step-icon"><Icon name={st.icon} size={22} /></span>
+              <h3>{st.title}</h3>
+              <p>{st.text}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+
+    <!-- PARA QUEM (carrossel) -->
+    <section id="para-quem" class="section audience">
+      <div class="wrap narrow">
+        <Title before={t.audience.before} accent={t.audience.accent}
+          after={t.audience.after} class="side-title reveal" />
+        <div class="carousel reveal" data-carousel>
+          {t.audience.items.map((a, i) => (
+            <article class="slide" hidden={i !== 0} data-slide>
+              <div class="slide-text">
+                <p class="slide-lead">{a.lead}</p>
+                <p>{a.text}</p>
+              </div>
+              <div class="slide-who">
+                <span class="who-avatar">
+                  <Icon name={a.icon} size={26} />
+                  <span class="who-badge"><MessageSquareQuote size={11}
+                    aria-hidden="true" /></span>
+                </span>
+                <h3>{a.title}</h3>
+                <span class="who-count">
+                  {String(i + 1).padStart(2, '0')} /
+                  {String(t.audience.items.length).padStart(2, '0')}
+                </span>
+              </div>
+            </article>
+          ))}
+          <div class="carousel-nav">
+            <button type="button" data-prev aria-label={t.audience.prev}>
+              <ChevronLeft size={22} aria-hidden="true" />
+            </button>
+            <span class="dots">
+              {t.audience.items.map((a, i) => (
+                <button type="button" data-dot={i}
+                  aria-label={`${t.audience.goto} ${i + 1}: ${a.title}`}
+                  aria-current={i === 0 ? 'true' : undefined}></button>
+              ))}
+            </span>
+            <button type="button" data-next aria-label={t.audience.next}>
+              <ChevronRight size={22} aria-hidden="true" />
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJETO: DOUTOR LIVRE -->
+    <section id="projetos" class="section work">
+      <div class="wrap work-grid">
+        <div class="work-copy reveal">
+          <span class="chip">
+            <span class="work-mark" set:html={dlMark} />
+            {t.work.label} · {t.work.name}
+          </span>
+          <Title before={t.work.before} accent={t.work.accent}
+            after={t.work.after} />
+          <p>{t.work.text}</p>
+          <ul class="pills">
+            {t.work.points.map((p) => <li class="pill">{p}</li>)}
+          </ul>
+        </div>
+        <div class="work-art reveal" style="--d:1">
+          <figure class="phone phone-back">
+            <Image src={dlCall} alt={t.work.altCall} widths={[240, 400]}
+              sizes="220px" />
+          </figure>
+          <figure class="phone phone-front">
+            <Image src={dlHome} alt={t.work.altHome} widths={[280, 460]}
+              sizes="260px" />
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- DEMOS -->
+    <section id="demos" class="section demos">
+      <div class="wrap">
+        <div class="center-head reveal">
+          <Title before={t.demos.before} accent={t.demos.accent}
+            after={t.demos.after} />
+          <p>{t.demos.text}</p>
+        </div>
+        <div class="demo-tabs reveal" role="tablist" data-tabs
+          aria-label={t.nav.demos}>
+          {t.demos.items.map((d, i) => (
+            <button type="button" role="tab" id={`tab-${d.id}`}
+              aria-controls={`demo-${d.id}`}
+              aria-selected={i === 0 ? 'true' : 'false'}
+              tabindex={i === 0 ? 0 : -1}>
+              <Icon name={d.icon} size={16} />
+              {d.title}
+            </button>
+          ))}
+        </div>
+        <div class="demo-stage reveal">
+          {t.demos.items.map((d, i) => (
+            <div class="demo-panel" role="tabpanel" id={`demo-${d.id}`}
+              aria-labelledby={`tab-${d.id}`} hidden={i !== 0}>
+              {d.id === 'voip' ? (
+                <figure class="video">
+                  <video controls preload="none" playsinline
+                    poster="/demo-telefonia-ip-issabel.jpg"
+                    title={t.demos.videoTitle}>
+                    <source src="/demo-telefonia-ip-issabel.mp4"
+                      type="video/mp4" />
+                  </video>
+                  <figcaption>
+                    <Play size={14} aria-hidden="true" />
+                    {t.demos.videoTitle}
+                  </figcaption>
+                </figure>
+              ) : (
+                <div class="on-request">
+                  <span class="tile-icon solid big"><Icon name={d.icon}
+                    size={26} /></span>
+                  <h3>{d.title}</h3>
+                  <p class="muted">{t.demos.onRequest}</p>
+                  <p>{t.demos.onRequestText}</p>
+                  <a class="btn btn-dark" href={`https://wa.me/${wa}?text=${
+                    encodeURIComponent(`${t.cta.hello} ${d.title}`)}`}
+                    target="_blank" rel="noopener">{t.demos.cta}</a>
+                </div>
+              )}
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- PERGUNTAS FREQUENTES -->
+    <section id="perguntas" class="section faq">
+      <div class="wrap faq-grid">
+        <div class="faq-head reveal">
+          <Title before={t.faq.before} accent={t.faq.accent}
+            after={t.faq.after} />
+          <p>{t.faq.text}</p>
+          <a class="btn btn-dark" href={`https://wa.me/${wa}?text=${waText}`}
+            target="_blank" rel="noopener">
+            <MessageCircle size={16} aria-hidden="true" />
+            {t.cta.whatsapp}
+          </a>
+        </div>
+        <div class="faq-list">
+          {t.faq.items.map((f, i) => (
+            <details class="qa reveal" style={`--d:${i % 3}`} open={i === 0}>
+              <summary>{f.q}<span class="qa-icon"><Plus size={18}
+                aria-hidden="true" /></span></summary>
+              <p>{f.a}</p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA / CONTACTO -->
+    <section id="contacto" class="section cta">
+      <div class="wrap">
+        <div class="cta-banner reveal">
+          <img src="/img/waves.svg" alt="" width="1200" height="420"
+            loading="lazy" />
+          <div class="cta-cut">
+            <Title before={t.cta.before} accent={t.cta.accent}
+              after={t.cta.after} />
+          </div>
+        </div>
+        <div class="cta-actions reveal">
+          <a class="btn btn-dark" href={`https://wa.me/${wa}?text=${waText}`}
+            target="_blank" rel="noopener">
+            <MessageCircle size={16} aria-hidden="true" />
+            {t.cta.whatsapp}
+          </a>
+          <a class="btn btn-line" href={mailHref}>
+            <Mail size={16} aria-hidden="true" />
+            {t.cta.email}
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="f-col">
+          <h4>{t.footer.company}</h4>
+          {t.nav.all.map((n) => <a href={n.href}>{n.label}</a>)}
+        </div>
+        <div class="f-col">
+          <h4>{t.footer.services}</h4>
+          {t.services.items.map((s) => (
+            <a href="#servicos">{s.title}</a>
+          ))}
+        </div>
+        <div class="f-col f-phones">
+          <p><strong>{t.footer.france}</strong></p>
+          {contacts.france.map((p) => (
+            <a href={`https://wa.me/${digits(p)}`} target="_blank"
+              rel="noopener">{p}</a>
+          ))}
+          <p><strong>{t.footer.angola}</strong></p>
+          {contacts.angola.map((p) => (
+            <a href={`https://wa.me/${digits(p)}`} target="_blank"
+              rel="noopener">{p}</a>
+          ))}
+        </div>
+        <div class="f-col f-pills">
+          <a class="pill" href={`tel:+${digits(mainPhone)}`}>
+            <Phone size={13} aria-hidden="true" />{mainPhone}
+          </a>
+          <a class="pill" href={`mailto:${contacts.email}`}>
+            <Mail size={13} aria-hidden="true" />{contacts.email}
+          </a>
+          <p class="f-slogan">{t.footer.slogan}</p>
+        </div>
+      </div>
+      <div class="footer-base">
+        <span>{t.footer.rights} – © DL UILU SERVICES 2026</span>
+        <span>
+          {t.footer.language}:{' '}
+          <a href="/pt/" lang="pt">Português</a> ·
+          <a href="/fr/" lang="fr">Français</a>
+        </span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Menu em painel (botao redondo do cabecalho).
+    const btn = document.querySelector<HTMLButtonElement>('[data-menu-btn]');
+    const menu = document.querySelector<HTMLElement>('[data-menu]');
+    const setMenu = (open: boolean) => {
+      if (!btn || !menu) return;
+      btn.setAttribute('aria-expanded', String(open));
+      menu.hidden = !open;
+      document.body.classList.toggle('no-scroll', open);
+      if (open) menu.querySelector<HTMLElement>('.menu-inner')?.focus();
+      else btn.focus();
+    };
+    btn?.addEventListener('click', () => setMenu(true));
+    document.querySelector('[data-menu-close]')
+      ?.addEventListener('click', () => setMenu(false));
+    menu?.addEventListener('click', (e) => {
+      if (e.target === menu || (e.target as HTMLElement).closest('a')) {
+        setMenu(false);
+      }
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && menu && !menu.hidden) setMenu(false);
+    });
+
+    // Cabecalho ganha fundo ao fazer scroll e esconde-se a descer.
+    const header = document.querySelector<HTMLElement>('[data-header]');
+    let lastY = window.scrollY;
+    const onScroll = () => {
+      const y = window.scrollY;
+      header?.classList.toggle('scrolled', y > 10);
+      header?.classList.toggle('away', y > 400 && y > lastY);
+      lastY = y;
+    };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+
+    // Entrada das seccoes.
+    const io = new IntersectionObserver(
+      (entries) =>
+        entries.forEach((e) => {
+          if (e.isIntersecting) {
+            e.target.classList.add('in');
+            io.unobserve(e.target);
+          }
+        }),
+      { rootMargin: '0px 0px -8% 0px' },
+    );
+    document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // Carrossel "para quem": setas, pontos, swipe e rotacao automatica
+    // (parada com o rato ou o foco em cima).
+    document.querySelectorAll<HTMLElement>('[data-carousel]').forEach((c) => {
+      const slides = [...c.querySelectorAll<HTMLElement>('[data-slide]')];
+      const dots = [...c.querySelectorAll<HTMLElement>('[data-dot]')];
+      let i = 0;
+      const show = (n: number) => {
+        i = (n + slides.length) % slides.length;
+        slides.forEach((s, k) => (s.hidden = k !== i));
+        dots.forEach((d, k) =>
+          k === i
+            ? d.setAttribute('aria-current', 'true')
+            : d.removeAttribute('aria-current'),
+        );
+      };
+      c.querySelector('[data-prev]')?.addEventListener('click', () =>
+        show(i - 1),
+      );
+      c.querySelector('[data-next]')?.addEventListener('click', () =>
+        show(i + 1),
+      );
+      dots.forEach((d, k) => d.addEventListener('click', () => show(k)));
+      let x0: number | null = null;
+      c.addEventListener('pointerdown', (e) => (x0 = e.clientX));
+      c.addEventListener('pointerup', (e) => {
+        if (x0 === null) return;
+        const dx = e.clientX - x0;
+        if (Math.abs(dx) > 40) show(i + (dx < 0 ? 1 : -1));
+        x0 = null;
+      });
+      let paused = false;
+      c.addEventListener('mouseenter', () => (paused = true));
+      c.addEventListener('mouseleave', () => (paused = false));
+      c.addEventListener('focusin', () => (paused = true));
+      c.addEventListener('focusout', () => (paused = false));
+      if (!reduce) {
+        setInterval(() => {
+          if (!paused && !document.hidden) show(i + 1);
+        }, 6500);
+      }
+    });
+
+    // Numeros contam ate ao valor quando aparecem.
+    const counter = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (!e.isIntersecting) return;
+        counter.unobserve(e.target);
+        const el = e.target as HTMLElement;
+        const m = (el.dataset.count ?? '').match(/^(\d+)(.*)$/);
+        if (!m || reduce) return;
+        const end = Number(m[1]);
+        const t0 = performance.now();
+        const step = (now: number) => {
+          const p = Math.min(1, (now - t0) / 1400);
+          const eased = 1 - Math.pow(1 - p, 3);
+          el.textContent = `${Math.round(end * eased)}${m[2]}`;
+          if (p < 1) requestAnimationFrame(step);
+        };
+        requestAnimationFrame(step);
+      });
+    });
+    document.querySelectorAll('[data-count]').forEach((el) =>
+      counter.observe(el),
+    );
+
+    // Profundidade no hero: a cidade e as etiquetas seguem o rato.
+    const stage = document.querySelector<HTMLElement>('[data-parallax]');
+    if (stage && !reduce && matchMedia('(pointer: fine)').matches) {
+      const layers = [...stage.querySelectorAll<HTMLElement>('[data-depth]')];
+      stage.addEventListener('pointermove', (e) => {
+        const r = stage.getBoundingClientRect();
+        const px = (e.clientX - r.left) / r.width - 0.5;
+        const py = (e.clientY - r.top) / r.height - 0.5;
+        layers.forEach((l) => {
+          const d = Number(l.dataset.depth);
+          l.style.translate = `${-px * d}px ${-py * d}px`;
+        });
+      });
+      stage.addEventListener('pointerleave', () =>
+        layers.forEach((l) => (l.style.translate = '')),
+      );
+    }
+
+    // Separadores das demonstracoes (padrao ARIA tabs).
+    document.querySelectorAll<HTMLElement>('[data-tabs]').forEach((root) => {
+      const tabs = [...root.querySelectorAll<HTMLButtonElement>('[role=tab]')];
+      const select = (tab: HTMLButtonElement) => {
+        tabs.forEach((tb) => {
+          const on = tb === tab;
+          tb.setAttribute('aria-selected', String(on));
+          tb.tabIndex = on ? 0 : -1;
+          const panel = document.getElementById(
+            tb.getAttribute('aria-controls') ?? '',
+          );
+          if (panel) panel.hidden = !on;
+          if (!on) panel?.querySelector('video')?.pause();
+        });
+      };
+      tabs.forEach((tab, k) => {
+        tab.addEventListener('click', () => select(tab));
+        tab.addEventListener('keydown', (ev) => {
+          const step = { ArrowRight: 1, ArrowLeft: -1 }[ev.key];
+          if (!step) return;
+          ev.preventDefault();
+          const next = tabs[(k + step + tabs.length) % tabs.length];
+          next.focus();
+          select(next);
+        });
+      });
+    });
+  </script>
+</Base>
