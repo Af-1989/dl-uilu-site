@@ -1,0 +1,51 @@
+---
+// Mapeia os nomes de icone usados nos textos (i18n) para Lucide.
+import {
+  Activity,
+  Award,
+  Bot,
+  Briefcase,
+  Building,
+  FileText,
+  Globe,
+  Headset,
+  MapPin,
+  MessageCircle,
+  Monitor,
+  Phone,
+  School,
+  Server,
+  ShieldCheck,
+  Wrench,
+} from '@lucide/astro';
+
+interface Props {
+  name: string;
+  size?: number;
+  class?: string;
+}
+
+const icons = {
+  activity: Activity,
+  award: Award,
+  bot: Bot,
+  briefcase: Briefcase,
+  building: Building,
+  file: FileText,
+  globe: Globe,
+  headset: Headset,
+  map: MapPin,
+  message: MessageCircle,
+  monitor: Monitor,
+  phone: Phone,
+  school: School,
+  server: Server,
+  shield: ShieldCheck,
+  wrench: Wrench,
+} as const;
+
+const { name, size = 22, class: className } = Astro.props;
+const Cmp = icons[name as keyof typeof icons] ?? Activity;
+---
+
+<Cmp size={size} stroke-width={1.6} class={className} aria-hidden="true" />

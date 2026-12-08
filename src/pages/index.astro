@@ -1,0 +1,28 @@
+---
+// A raiz encaminha para a lingua do navegador (frances ou portugues por
+// omissao). Sem JavaScript mostra as duas opcoes.
+import '@fontsource-variable/instrument-sans/wdth.css';
+import '../styles/global.css';
+---
+
+<!doctype html>
+<html lang="pt">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>DL UILU SERVICES</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="alternate" hreflang="pt" href="https://dluilu.com/pt/" />
+    <link rel="alternate" hreflang="fr" href="https://dluilu.com/fr/" />
+    <script is:inline>
+      var l = (navigator.languages || [navigator.language || ''])
+        .join(',').toLowerCase();
+      var fr = l.indexOf('fr') > -1 && l.indexOf('fr') < (l.indexOf('pt') + 1 || 1e9);
+      location.replace(fr ? '/fr/' : '/pt/');
+    </script>
+  </head>
+  <body class="gate">
+    <span class="wordmark">dluilu<span>.</span></span>
+    <p><a href="/pt/" lang="pt">Português</a> · <a href="/fr/" lang="fr">Français</a></p>
+  </body>
+</html>
